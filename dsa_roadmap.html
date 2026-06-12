@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Mastery Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e2a;
+    --border: #242836;
+    --accent: #7c6af7;
+    --accent2: #3dd6ac;
+    --accent3: #f7a234;
+    --accent4: #f75c6a;
+    --text: #e2e4ef;
+    --muted: #737b99;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,20,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 52px;
+    overflow-x: auto;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-brand {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+    margin-right: 16px;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--surface2);
+    color: var(--text);
+  }
+  .nav-btn.active { color: var(--accent); }
+
+  /* MAIN */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 48px 0 40px;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e2e4ef 0%, #7c6af7 50%, #3dd6ac 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .card-title { font-weight: 600; font-size: 15px; }
+  .card-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 26px; }
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-family: var(--mono);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-easy { background: rgba(61,214,172,0.15); color: var(--accent2); }
+  .badge-med  { background: rgba(247,162,52,0.15); color: var(--accent3); }
+  .badge-hard { background: rgba(247,92,106,0.15); color: var(--accent4); }
+  .badge-imp  { background: rgba(124,106,247,0.15); color: var(--accent); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--border));
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot {
+    position: absolute;
+    left: -24px; top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+  }
+  .tl-dot.done { background: var(--accent); }
+  .tl-dot.current { background: var(--accent2); border-color: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
+
+  /* WEEK CARD */
+  .week-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .week-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .week-header:hover { background: var(--surface2); }
+  .week-title { font-weight: 600; font-size: 14px; }
+  .week-meta { font-size: 12px; color: var(--muted); }
+  .week-toggle { color: var(--muted); font-size: 16px; transition: transform 0.2s; }
+  .week-toggle.open { transform: rotate(180deg); }
+  .week-body { padding: 0 20px 20px; display: none; }
+  .week-body.open { display: block; }
+
+  .day-row {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+  .day-content { font-size: 13px; line-height: 1.7; }
+  .day-content strong { color: var(--text); }
+  .day-content .tag {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    color: var(--muted);
+    margin: 1px 2px;
+    font-family: var(--mono);
+  }
+
+  /* TOPIC DETAIL */
+  .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .mini-card h4 {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+  .mini-card ul { list-style: none; }
+  .mini-card ul li {
+    font-size: 12px;
+    color: var(--text);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .mini-card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  /* PROGRESS BAR */
+  .prog-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  /* SEPARATOR */
+  .sep { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* PILL ROW */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pill.hot { border-color: rgba(124,106,247,0.4); color: var(--accent); }
+
+  /* STRATEGY */
+  .strategy-block {
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .strategy-block.green { border-color: var(--accent2); }
+  .strategy-block.orange { border-color: var(--accent3); }
+  .strategy-block.red { border-color: var(--accent4); }
+  .strategy-block h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .strategy-block p, .strategy-block li { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .strategy-block ul { list-style: none; padding: 0; }
+  .strategy-block ul li { padding-left: 16px; position: relative; }
+  .strategy-block ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+  h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+  .section-desc { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+  .topic-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .topic-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .topic-btn:hover, .topic-btn.active {
+    background: var(--surface2);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .topic-detail { display: none; }
+  .topic-detail.active { display: block; }
+
+  .mastery-check {
+    background: rgba(61,214,172,0.05);
+    border: 1px solid rgba(61,214,172,0.2);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .mastery-check h4 { color: var(--accent2); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-family: var(--mono); }
+  .mastery-check li { font-size: 12px; color: var(--muted); padding: 2px 0 2px 14px; position: relative; list-style: none; }
+  .mastery-check li::before { content: '✓'; position: absolute; left: 0; color: var(--accent2); }
+
+  code {
+    font-family: var(--mono);
+    background: var(--surface2);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--accent2);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">⟨ DSA Roadmap /⟩</div>
+  <button class="nav-btn active" onclick="show('home')">Overview</button>
+  <button class="nav-btn" onclick="show('roadmap')">Week-by-Week</button>
+  <button class="nav-btn" onclick="show('topics')">Topic Guide</button>
+  <button class="nav-btn" onclick="show('strategy')">Strategy</button>
+  <button class="nav-btn" onclick="show('placement')">Placements</button>
+</nav>
+
+<main>
+
+<!-- ====== OVERVIEW ====== -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-tag">📍 Your Personal DSA Mentor</div>
+    <h1>From Beginner to Interview-Ready</h1>
+    <p>A structured, pattern-first DSA roadmap combining Striver's A2Z Sheet with proven interview patterns — built for 4th year engineers.</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">16</div><div class="stat-label">Weeks</div></div>
+      <div class="stat"><div class="stat-num">400+</div><div class="stat-label">Problems</div></div>
+      <div class="stat"><div class="stat-num">20</div><div class="stat-label">Patterns</div></div>
+      <div class="stat"><div class="stat-num">2–3h</div><div class="stat-label">Daily</div></div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <h2>Your Learning Path at a Glance</h2>
+  <p class="section-desc">The roadmap is split into 4 phases. Each builds on the last. Never skip a phase.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot current"></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(124,106,247,0.15)">🧱</div>
+          <div>
+            <div class="card-title">Phase 1 — Foundations (Weeks 1–3)</div>
+            <div class="card-subtitle">Arrays · Strings · Hashing · Two Pointers · Sliding Window</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted)">Build your problem-solving instincts. Learn to translate brute force → optimal. Master Big-O notation, Python data structures, and the 5 most common patterns used in 60% of interview questions.</p>
+        <div class="prog-bar" style="margin-top:12px"><div class="prog-fill" style="width:100%"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">~75 problems · 3 patterns</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(61,214,172,0.15)">🔗</div>
+          <div>
+            <div class="card-title">Phase 2 — Core DS (Weeks 4–8)</div>
+            <div class="card-subtitle">Binary Search · Linked Lists · Stacks · Queues · Binary Trees · BST</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted)">The backbone of every technical interview. These topics alone cover ~70% of placement rounds. Binary search is a superpower — master it beyond sorted arrays.</p>
+        <div class="prog-bar" style="margin-top:12px"><div class="prog-fill" style="width:100%;background:linear-gradient(90deg,var(--accent2),#7c6af7)"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">~130 problems · 6 patterns</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(247,162,52,0.15)">⚡</div>
+          <div>
+            <div class="card-title">Phase 3 — Advanced DS + Algorithms (Weeks 9–13)</div>
+            <div class="card-subtitle">Graphs · Heaps · Backtracking · DP · Greedy · Tries</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted)">The differentiation zone. DP and Graphs are where strong candidates separate from average ones. Tackle these only after Phase 2 is solid.</p>
+        <div class="prog-bar" style="margin-top:12px"><div class="prog-fill" style="width:100%;background:linear-gradient(90deg,var(--accent3),var(--accent2))"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">~150 problems · 8 patterns</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(247,92,106,0.15)">🎯</div>
+          <div>
+            <div class="card-title">Phase 4 — Interview Prep (Weeks 14–16)</div>
+            <div class="card-subtitle">Bit Manipulation · Mock Interviews · Revision · Speed</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted)">Stop learning new topics. Start simulating real interviews. Timed practice, pattern recognition drills, and systematic revision. Focus on companies you're targeting.</p>
+        <div class="prog-bar" style="margin-top:12px"><div class="prog-fill" style="width:100%;background:linear-gradient(90deg,var(--accent4),var(--accent3))"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">~50 mixed problems + mock rounds</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <h2>Core Philosophy</h2>
+  <p class="section-desc" style="margin-bottom:16px">These 5 principles govern everything in this roadmap.</p>
+  <div class="grid-2">
+    <div class="strategy-block">
+      <h4>🧩 Patterns Over Problems</h4>
+      <p>Never memorize a solution. Always ask: "Which pattern does this fall into?" After solving 10 sliding window problems, you should recognize the 11th instantly.</p>
+    </div>
+    <div class="strategy-block green">
+      <h4>📈 Brute → Better → Optimal</h4>
+      <p>Always code brute force first. It forces you to understand the problem. Then optimize. This is exactly how interviewers think.</p>
+    </div>
+    <div class="strategy-block orange">
+      <h4>⏱️ The 20-Minute Rule</h4>
+      <p>Struggle for 20 minutes max on a new concept. If you're stuck, look at the approach (not the code). Try again. Never copy-paste solutions.</p>
+    </div>
+    <div class="strategy-block red">
+      <h4>🔁 Spaced Repetition</h4>
+      <p>Revisit every problem you solved 3 days later, then 7 days later, then 21 days later. Without revision, you'll forget 70% within a week.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ROADMAP ====== -->
+<div id="roadmap" class="section">
+  <h2>Week-by-Week Schedule</h2>
+  <p class="section-desc">Each week is a focused sprint. Click any week to expand the daily breakdown.</p>
+
+  <!-- PHASE 1 -->
+  <div style="font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;padding:8px 12px;background:rgba(124,106,247,0.08);border-radius:6px;border-left:3px solid var(--accent)">
+    ◈ Phase 1 — Foundations
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 1 — Arrays, Big-O & Problem Solving Mindset</div>
+        <div class="week-meta">Striver: Step 1 (Basics) + Step 3 (Arrays Easy/Medium) · Pattern: Prefix Sum</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1</div><div class="day-content"><strong>Setup & Orientation.</strong> Install Python, set up LeetCode + Striver A2Z. Learn Big-O notation — O(n), O(n²), O(log n), O(n log n). Understand space vs time complexity. Watch Striver's intro video. <span class="tag">NO PROBLEMS TODAY</span> — just mental models.</div></div>
+      <div class="day-row"><div class="day-label">Day 2</div><div class="day-content"><strong>Array Basics.</strong> Python list internals, indexing, slicing. Solve: <span class="tag">Two Sum</span> <span class="tag">Best Time to Buy Stock</span> <span class="tag">Contains Duplicate</span>. Goal: 3 easy problems. Brute force first, then optimize. Time each solve.</div></div>
+      <div class="day-row"><div class="day-label">Day 3</div><div class="day-content"><strong>Prefix Sum Pattern.</strong> Learn prefix sum concept. Solve: <span class="tag">Range Sum Query</span> <span class="tag">Subarray Sum = K</span> <span class="tag">Product of Array Except Self</span>. Note: When you see "subarray sum" → think prefix sum. 3 problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 4</div><div class="day-content"><strong>Kadane's & Carry-Forward.</strong> Maximum subarray (Kadane's), max circular subarray. Understand why greedy works here. 2 medium problems. Write a 1-page concept note.</div></div>
+      <div class="day-row"><div class="day-label">Day 5</div><div class="day-content"><strong>Sorting Variants.</strong> Merge sort, quick sort (know both). Sort colors (Dutch National Flag). Striver: Step 3 sorting problems. 3 problems. Key insight: sorting often reduces O(n²) to O(n log n).</div></div>
+      <div class="day-row"><div class="day-label">Day 6</div><div class="day-content"><strong>Practice + Pattern Review.</strong> Re-solve Day 2–4 problems from scratch (without looking). Identify which pattern each belongs to. 4–5 problems. Weekend grind.</div></div>
+      <div class="day-row"><div class="day-label">Day 7</div><div class="day-content"><strong>Revision + Notes.</strong> Write pattern cards: "Prefix Sum triggers" and "When to use sorting". Revise Big-O. Light day — 2 easy problems max. Prepare for Week 2.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 2 — Hashing, Two Pointers & Frequency Maps</div>
+        <div class="week-meta">Striver: Step 3 (Arrays Medium/Hard) · Patterns: HashMap, Two Pointers</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1</div><div class="day-content"><strong>Hashing Deep Dive.</strong> Python <code>dict</code> and <code>Counter</code>. HashMap vs HashSet. Frequency counting pattern. Problems: <span class="tag">Group Anagrams</span> <span class="tag">Top K Frequent</span> <span class="tag">Valid Anagram</span>. Rule: If you need O(1) lookup → use a hash map.</div></div>
+      <div class="day-row"><div class="day-label">Day 2</div><div class="day-content"><strong>Two Pointers — Basics.</strong> Opposite end pointers. <span class="tag">Two Sum (Sorted)</span> <span class="tag">3Sum</span> <span class="tag">Container With Most Water</span>. KEY: Two pointers only work on sorted arrays (usually). 3 problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 3</div><div class="day-content"><strong>Two Pointers — Advanced.</strong> Fast/slow pointer concept intro. <span class="tag">4Sum</span> <span class="tag">Trapping Rain Water</span>. Trapping Rain Water is a classic — solve it brute force (O(n²)), then prefix arrays (O(n)), then two pointers (O(n)).</div></div>
+      <div class="day-row"><div class="day-label">Day 4</div><div class="day-content"><strong>String Patterns.</strong> <span class="tag">Longest Substring Without Repeating</span> <span class="tag">Valid Palindrome</span> <span class="tag">Minimum Window Substring (attempt)</span>. HashMap + Two Pointers combo. 3 problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 5</div><div class="day-content"><strong>Hard Practice Day.</strong> <span class="tag">4Sum II</span> <span class="tag">Subarray with 0 sum</span> <span class="tag">Longest Consecutive Sequence</span>. All 3 require hash map insight. Take 25 min each; check hints only after genuine effort.</div></div>
+      <div class="day-row"><div class="day-label">Day 6</div><div class="day-content"><strong>Striver Arrays Hard.</strong> Merge overlapping intervals, merge sorted arrays. These appear in almost every company. Master both — 2 problems, spend 45 min each if needed.</div></div>
+      <div class="day-row"><div class="day-label">Day 7</div><div class="day-content"><strong>Weekly Revision.</strong> Pattern cards: "Two Pointers triggers" + "When HashMap > Brute Force". Re-attempt 3 problems you found hardest this week. Update your notes.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 3 — Sliding Window & Recursion Primer</div>
+        <div class="week-meta">Striver: Step 3 (Arrays) + Step 2 (Recursion Basics) · Pattern: Sliding Window</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1–2</div><div class="day-content"><strong>Fixed-Size Sliding Window.</strong> Maximum sum subarray of size K. Average of subarrays. Pattern: expand right pointer, shrink left when window size exceeded. 4 problems: easy → medium.</div></div>
+      <div class="day-row"><div class="day-label">Day 3–4</div><div class="day-content"><strong>Variable-Size Sliding Window.</strong> <span class="tag">Longest Substring with K Distinct Chars</span> <span class="tag">Fruits into Baskets</span> <span class="tag">Minimum Size Subarray Sum</span>. Master shrink condition logic. 4 problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 5</div><div class="day-content"><strong>Recursion Foundations.</strong> Base case + recursive case. Factorial, Fibonacci. Print 1 to N. Reverse a string recursively. KEY INSIGHT: Every recursion has a "trust the recursion" moment. 5 easy problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 6</div><div class="day-content"><strong>Recursion on Arrays.</strong> Check if array is sorted (recursively). Reverse an array. Bubble sort via recursion. Builds mental model for tree recursion later. 4 problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 7</div><div class="day-content"><strong>Phase 1 Review Day.</strong> Create a "Pattern Identification Cheat Sheet". List 5 triggers each for: Prefix Sum, HashMap, Two Pointers, Sliding Window. Take a 10-problem mixed test — no hints.</div></div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div style="font-family:var(--mono);font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;margin:24px 0 12px;padding:8px 12px;background:rgba(61,214,172,0.08);border-radius:6px;border-left:3px solid var(--accent2)">
+    ◈ Phase 2 — Core Data Structures
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 4 — Binary Search (Complete Mastery)</div>
+        <div class="week-meta">Striver: Step 4 (Binary Search) · Pattern: Binary Search on Answer</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1</div><div class="day-content"><strong>Binary Search Template.</strong> Learn the exact 3 templates (lower bound, upper bound, standard). Never write binary search from memory until you know WHY each variant exists. <span class="tag">Binary Search</span> <span class="tag">Search Insert Position</span> <span class="tag">First Bad Version</span>.</div></div>
+      <div class="day-row"><div class="day-label">Day 2</div><div class="day-content"><strong>BS on Sorted + Rotated Arrays.</strong> <span class="tag">Search in Rotated Sorted Array</span> <span class="tag">Find Min in Rotated Array</span>. These are asked in 80% of companies. Understand the invariant: one half is always sorted.</div></div>
+      <div class="day-row"><div class="day-label">Day 3</div><div class="day-content"><strong>BS on 2D Matrix.</strong> <span class="tag">Search a 2D Matrix</span> <span class="tag">Find Peak Element</span>. Think of 2D matrix as a 1D sorted array (row × cols + col mapping).</div></div>
+      <div class="day-row"><div class="day-label">Day 4–5</div><div class="day-content"><strong>Binary Search on Answer 🔥</strong> This is the superpower. When you see "minimize the maximum" or "find minimum X such that condition is true" → Binary Search on the Answer. <span class="tag">Koko Eating Bananas</span> <span class="tag">Capacity to Ship Packages</span> <span class="tag">Split Array Largest Sum</span>.</div></div>
+      <div class="day-row"><div class="day-label">Day 6–7</div><div class="day-content"><strong>Hard BS Problems.</strong> <span class="tag">Median of Two Sorted Arrays</span> (hard, spend 2 hours) <span class="tag">Aggressive Cows</span> <span class="tag">Allocate Books</span>. If Median of 2 Arrays breaks your brain — that's normal. It will click eventually.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 5 — Linked Lists (Full Coverage)</div>
+        <div class="week-meta">Striver: Step 6 (Linked List) · Patterns: Fast/Slow Pointer, Reversal</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1</div><div class="day-content"><strong>Build LL from Scratch.</strong> Create Node class, build insert/delete. Traverse and print. Reverse iteratively. Without understanding pointers here, trees will be confusing. 3 easy problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 2</div><div class="day-content"><strong>Fast/Slow Pointer.</strong> <span class="tag">Middle of Linked List</span> <span class="tag">Linked List Cycle</span> <span class="tag">Linked List Cycle II</span> (find entry point). The Floyd's tortoise and hare algorithm — understand the math behind it.</div></div>
+      <div class="day-row"><div class="day-label">Day 3</div><div class="day-content"><strong>Reversal Pattern.</strong> <span class="tag">Reverse Linked List</span> <span class="tag">Reverse in K-groups</span> <span class="tag">Reverse Between L and R</span>. Reverse in K-groups is a classic hard problem — break it into: reverse a sublist, reconnect, repeat.</div></div>
+      <div class="day-row"><div class="day-label">Day 4</div><div class="day-content"><strong>Merge & Sort LL.</strong> <span class="tag">Merge Two Sorted Lists</span> <span class="tag">Merge K Sorted Lists</span> <span class="tag">Sort a Linked List</span>. Merge K requires heap — revisit after Week 9. For now, solve with divide and conquer (merge sort).</div></div>
+      <div class="day-row"><div class="day-label">Day 5–6</div><div class="day-content"><strong>Hard Problems.</strong> <span class="tag">Flatten a Multilevel LL</span> <span class="tag">LRU Cache</span> <span class="tag">Copy List with Random Pointer</span>. LRU Cache uses LL + HashMap — a design classic. Take your time.</div></div>
+      <div class="day-row"><div class="day-label">Day 7</div><div class="day-content"><strong>Revision.</strong> Re-draw all pointer manipulations on paper. Common mistake: losing the <code>next</code> pointer before reassigning. Check your solutions for this bug.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 6 — Stacks & Queues</div>
+        <div class="week-meta">Striver: Step 13 (Stack & Queue) · Patterns: Monotonic Stack, Deque</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1</div><div class="day-content"><strong>Stack Fundamentals.</strong> Implement stack using list and using LL. <span class="tag">Valid Parentheses</span> <span class="tag">Min Stack</span> <span class="tag">Evaluate Reverse Polish Notation</span>. Stack = LIFO. When you see "matching brackets" or "undo" → stack.</div></div>
+      <div class="day-row"><div class="day-label">Day 2–3</div><div class="day-content"><strong>Monotonic Stack 🔥</strong> Most underrated pattern. <span class="tag">Next Greater Element</span> <span class="tag">Daily Temperatures</span> <span class="tag">Largest Rectangle in Histogram</span>. Histogram is a classic hard — take a full hour.</div></div>
+      <div class="day-row"><div class="day-label">Day 4</div><div class="day-content"><strong>Queue & Deque.</strong> <span class="tag">Implement Queue using Stacks</span> <span class="tag">Sliding Window Maximum</span> (deque). Sliding Window Maximum is the canonical deque problem — understand why deque maintains monotonicity.</div></div>
+      <div class="day-row"><div class="day-label">Day 5–6</div><div class="day-content"><strong>Design Problems.</strong> <span class="tag">Implement Stack using Queues</span> <span class="tag">LFU Cache (concept)</span> <span class="tag">Online Stock Span</span>. Design problems test your ability to combine data structures.</div></div>
+      <div class="day-row"><div class="day-label">Day 7</div><div class="day-content"><strong>Pattern consolidation.</strong> Write 3 lines describing: "When do I use a stack?", "When do I use a queue?", "When do I use a deque?". Revise all Week 5 LL problems.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Weeks 7–8 — Binary Trees & BST</div>
+        <div class="week-meta">Striver: Step 15 (Trees) · Patterns: DFS, BFS, Tree DP</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">W7 Day 1–2</div><div class="day-content"><strong>Tree Traversals (MASTER THESE).</strong> Inorder, Preorder, Postorder — both recursive AND iterative. Level order (BFS). These appear as sub-problems in nearly every tree problem. Never solve a tree problem without knowing traversal cold.</div></div>
+      <div class="day-row"><div class="day-label">W7 Day 3–4</div><div class="day-content"><strong>Tree Properties.</strong> <span class="tag">Height of Tree</span> <span class="tag">Diameter of Tree</span> <span class="tag">Balanced Binary Tree</span> <span class="tag">Max Path Sum</span>. All use post-order DFS. Pattern: compute child info → combine at current node.</div></div>
+      <div class="day-row"><div class="day-label">W7 Day 5–7</div><div class="day-content"><strong>Views + Level Order Variants.</strong> Left view, Right view, Top view, Bottom view, Zigzag traversal. These seem different but all use BFS with a deque. 5 problems.</div></div>
+      <div class="day-row"><div class="day-label">W8 Day 1–3</div><div class="day-content"><strong>BST Mastery.</strong> BST insert/delete/search. <span class="tag">Validate BST</span> <span class="tag">Kth Smallest in BST</span> <span class="tag">LCA of BST</span> <span class="tag">Convert BST to Greater Tree</span>. KEY: Inorder of BST = sorted array. Use this property constantly.</div></div>
+      <div class="day-row"><div class="day-label">W8 Day 4–7</div><div class="day-content"><strong>Hard Tree Problems.</strong> <span class="tag">Serialize/Deserialize Tree</span> <span class="tag">LCA of Binary Tree</span> <span class="tag">Construct Tree from Inorder+Preorder</span>. These are favorite FAANG questions. Take 1.5 hours each.</div></div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div style="font-family:var(--mono);font-size:11px;color:var(--accent3);text-transform:uppercase;letter-spacing:2px;margin:24px 0 12px;padding:8px 12px;background:rgba(247,162,52,0.08);border-radius:6px;border-left:3px solid var(--accent3)">
+    ◈ Phase 3 — Advanced DS + Algorithms
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 9 — Heaps & Priority Queues</div>
+        <div class="week-meta">Striver: Step 16 (Heap) · Pattern: K-th Element, Top K, Two Heaps</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1–2</div><div class="day-content"><strong>Heap Internals.</strong> Min-heap vs max-heap. Python <code>heapq</code>. Heapify, push, pop, peek. For max-heap in Python: negate values. Build a heap from scratch conceptually. 3 easy problems.</div></div>
+      <div class="day-row"><div class="day-label">Day 3–4</div><div class="day-content"><strong>Top-K Pattern.</strong> <span class="tag">K Closest Points to Origin</span> <span class="tag">Kth Largest Element</span> <span class="tag">Top K Frequent Elements</span>. Rule: Top K largest → use min-heap of size K. Top K smallest → use max-heap of size K.</div></div>
+      <div class="day-row"><div class="day-label">Day 5–7</div><div class="day-content"><strong>Two Heaps + Merge K.</strong> <span class="tag">Find Median from Data Stream</span> <span class="tag">Merge K Sorted Lists</span> <span class="tag">Task Scheduler</span>. Median from Stream uses two heaps (max-heap for lower half, min-heap for upper half). This is a classic.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Weeks 10–11 — Graphs</div>
+        <div class="week-meta">Striver: Step 14 (Graph) · Patterns: BFS, DFS, Shortest Path, Topological Sort</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">W10 Day 1–2</div><div class="day-content"><strong>Graph Representations.</strong> Adjacency list vs matrix. Build graph from edge list. BFS and DFS templates — memorize these. They are your base for all graph problems.</div></div>
+      <div class="day-row"><div class="day-label">W10 Day 3–4</div><div class="day-content"><strong>Connected Components + Islands.</strong> <span class="tag">Number of Islands</span> <span class="tag">Max Area of Island</span> <span class="tag">Number of Provinces</span>. These are essentially "count connected components" — a fundamental template.</div></div>
+      <div class="day-row"><div class="day-label">W10 Day 5–7</div><div class="day-content"><strong>Shortest Path.</strong> BFS for unweighted graphs. Dijkstra for weighted. <span class="tag">Shortest Path in Binary Matrix</span> <span class="tag">Network Delay Time</span> <span class="tag">Cheapest Flights K Stops</span>. Dijkstra uses a min-heap.</div></div>
+      <div class="day-row"><div class="day-label">W11 Day 1–3</div><div class="day-content"><strong>Topological Sort.</strong> Kahn's algorithm (BFS) + DFS approach. <span class="tag">Course Schedule</span> <span class="tag">Course Schedule II</span> <span class="tag">Alien Dictionary</span>. Topo sort = ordering in DAGs. Cycle detection included.</div></div>
+      <div class="day-row"><div class="day-label">W11 Day 4–7</div><div class="day-content"><strong>MST + Union Find.</strong> Kruskal's with Union-Find. Prim's algorithm. <span class="tag">Minimum Spanning Tree</span> <span class="tag">Redundant Connection</span> <span class="tag">Number of Operations to Make Network Connected</span>.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 12 — Backtracking</div>
+        <div class="week-meta">Striver: Step 9 (Recursion & Backtracking) · Pattern: Choose/Explore/Unchoose</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1–2</div><div class="day-content"><strong>Backtracking Template.</strong> choose → explore → unchoose. <span class="tag">Subsets</span> <span class="tag">Permutations</span> <span class="tag">Combinations</span>. Draw the recursion tree for each. This visualization is non-negotiable for understanding backtracking.</div></div>
+      <div class="day-row"><div class="day-label">Day 3–4</div><div class="day-content"><strong>Constraint Problems.</strong> <span class="tag">N-Queens</span> <span class="tag">Sudoku Solver</span> <span class="tag">Word Search</span>. These add constraint pruning — prune early to avoid TLE. Understand the difference between pruning and base case.</div></div>
+      <div class="day-row"><div class="day-label">Day 5–7</div><div class="day-content"><strong>Combination Sum Variants.</strong> <span class="tag">Combination Sum</span> <span class="tag">Combination Sum II</span> <span class="tag">Palindrome Partitioning</span>. Key distinction: with repetition vs without. Sort + skip duplicates pattern.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Weeks 13 — Dynamic Programming</div>
+        <div class="week-meta">Striver: Step 17 (DP) · Patterns: 1D DP, 2D DP, DP on Strings, DP on Trees</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1</div><div class="day-content"><strong>DP Mindset.</strong> DP = recursion + memoization OR tabulation. Start always with recursion → add memo → convert to tabulation. Never start with tabulation. <span class="tag">Climbing Stairs</span> <span class="tag">Frog Jump</span> <span class="tag">House Robber</span>.</div></div>
+      <div class="day-row"><div class="day-label">Day 2–3</div><div class="day-content"><strong>2D DP + Grids.</strong> <span class="tag">Unique Paths</span> <span class="tag">Minimum Path Sum</span> <span class="tag">Triangle</span>. Draw the DP table for each. Visualizing the recurrence relation is key.</div></div>
+      <div class="day-row"><div class="day-label">Day 4–5</div><div class="day-content"><strong>DP on Strings.</strong> <span class="tag">LCS</span> <span class="tag">Edit Distance</span> <span class="tag">Longest Palindromic Subsequence</span>. LCS is the parent of 10+ problems. Master it thoroughly — all string DP flows from LCS.</div></div>
+      <div class="day-row"><div class="day-label">Day 6–7</div><div class="day-content"><strong>Knapsack Family.</strong> 0/1 Knapsack, Unbounded Knapsack, Subset Sum, Partition Equal Subset Sum. These 4 are a family — understand the parent, derive the children. Critical for placement.</div></div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div style="font-family:var(--mono);font-size:11px;color:var(--accent4);text-transform:uppercase;letter-spacing:2px;margin:24px 0 12px;padding:8px 12px;background:rgba(247,92,106,0.08);border-radius:6px;border-left:3px solid var(--accent4)">
+    ◈ Phase 4 — Interview Preparation
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Weeks 14–15 — Greedy, Tries, Bit Manipulation + Consolidation</div>
+        <div class="week-meta">Striver: Remaining Steps · Pattern Consolidation</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Week 14</div><div class="day-content"><strong>Greedy Algorithms.</strong> Activity selection, Job scheduling, Minimum platforms. <span class="tag">Jump Game</span> <span class="tag">Gas Station</span> <span class="tag">Candy</span>. Key: greedy works when local optimal = global optimal. Always prove your greedy choice. Then: Tries — implement Trie, <span class="tag">Word Search II</span> <span class="tag">Replace Words</span>.</div></div>
+      <div class="day-row"><div class="day-label">Week 15</div><div class="day-content"><strong>Bit Manipulation.</strong> AND, OR, XOR, shifts. <span class="tag">Single Number</span> <span class="tag">Counting Bits</span> <span class="tag">Power of Two</span> <span class="tag">Reverse Bits</span>. Bit tricks are interview shortcuts — memorize XOR properties (a^a=0, a^0=a). Then: Mixed company-specific practice. Target your companies.</div></div>
+    </div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div>
+        <div class="week-title">Week 16 — Mock Interview Sprint</div>
+        <div class="week-meta">Full simulation · Timed rounds · Pattern speed tests</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="day-row"><div class="day-label">Day 1–2</div><div class="day-content"><strong>Pattern Speed Drills.</strong> 20 easy problems in 2 hours — one from each pattern. No looking up anything. Measures pattern recall speed.</div></div>
+      <div class="day-row"><div class="day-label">Day 3–4</div><div class="day-content"><strong>Mock Interview Simulation.</strong> LeetCode mock, InterviewBit tests, or Pramp peer sessions. 2 problems in 45 minutes, talking out loud. Treat it like a real interview.</div></div>
+      <div class="day-row"><div class="day-label">Day 5–6</div><div class="day-content"><strong>Weak Topic Revision.</strong> Review your problem log. Find the 2–3 topics where you struggled most. Do 5 focused problems each.</div></div>
+      <div class="day-row"><div class="day-label">Day 7</div><div class="day-content"><strong>Final Review.</strong> Re-read all pattern cards. Review your top 30 most important problems. You're ready.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TOPICS ====== -->
+<div id="topics" class="section">
+  <h2>Topic-by-Topic Guide</h2>
+  <p class="section-desc">Select a topic to see prerequisites, patterns, common mistakes, and mastery checklist.</p>
+
+  <div class="topic-selector">
+    <button class="topic-btn active" onclick="showTopic('arrays')">Arrays</button>
+    <button class="topic-btn" onclick="showTopic('hashing')">Hashing</button>
+    <button class="topic-btn" onclick="showTopic('twoptr')">Two Pointers</button>
+    <button class="topic-btn" onclick="showTopic('sliding')">Sliding Window</button>
+    <button class="topic-btn" onclick="showTopic('binsearch')">Binary Search</button>
+    <button class="topic-btn" onclick="showTopic('linkedlist')">Linked Lists</button>
+    <button class="topic-btn" onclick="showTopic('trees')">Trees & BST</button>
+    <button class="topic-btn" onclick="showTopic('dp')">Dynamic Programming</button>
+    <button class="topic-btn" onclick="showTopic('graphs')">Graphs</button>
+  </div>
+
+  <!-- Arrays -->
+  <div id="topic-arrays" class="topic-detail active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(124,106,247,0.15)">📦</div>
+        <div>
+          <div class="card-title">Arrays</div>
+          <div class="card-subtitle">Weeks 1–2 · ~30 problems · Foundation of everything</div>
+        </div>
+        <span class="badge badge-imp" style="margin-left:auto">Critical</span>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card">
+          <h4>Prerequisites</h4>
+          <ul><li>Python lists and indexing</li><li>Basic for loops</li><li>Big-O notation basics</li></ul>
+        </div>
+        <div class="mini-card">
+          <h4>Core Concepts</h4>
+          <ul><li>Prefix sums</li><li>In-place manipulation</li><li>Kadane's algorithm</li><li>Dutch National Flag</li><li>Merge intervals</li></ul>
+        </div>
+        <div class="mini-card">
+          <h4>Common Mistakes</h4>
+          <ul><li>Off-by-one in indices</li><li>Modifying array while iterating</li><li>Not handling edge cases (empty, single element)</li><li>Forgetting to sort before two pointers</li></ul>
+        </div>
+        <div class="mini-card">
+          <h4>Pattern Recognition</h4>
+          <ul><li>"Subarray sum" → Prefix sum</li><li>"Find pair/triplet" → Two pointers or hash</li><li>"Rotate/rearrange" → In-place swap</li><li>"Max subarray" → Kadane's</li></ul>
+        </div>
+      </div>
+      <div class="mastery-check">
+        <h4>Mastery Checklist</h4>
+        <ul>
+          <li>Can solve Two Sum in O(n) without hints</li>
+          <li>Can implement Kadane's from memory</li>
+          <li>Can merge intervals in O(n log n)</li>
+          <li>Can solve Trapping Rain Water 3 different ways</li>
+          <li>Can explain time/space complexity of all solutions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DP -->
+  <div id="topic-dp" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(247,162,52,0.15)">🧮</div>
+        <div>
+          <div class="card-title">Dynamic Programming</div>
+          <div class="card-subtitle">Week 13 · ~40 problems · Highest difficulty spike</div>
+        </div>
+        <span class="badge badge-hard">Hard</span>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card">
+          <h4>Prerequisites</h4>
+          <ul><li>Strong recursion fluency</li><li>Memoization concept</li><li>2D array manipulation</li><li>Basic tree traversal</li></ul>
+        </div>
+        <div class="mini-card">
+          <h4>Core Concepts</h4>
+          <ul><li>Memoization (top-down)</li><li>Tabulation (bottom-up)</li><li>State definition</li><li>Recurrence relation</li><li>Space optimization</li></ul>
+        </div>
+        <div class="mini-card">
+          <h4>Common Mistakes</h4>
+          <ul><li>Jumping to tabulation without recursion first</li><li>Wrong state definition</li><li>Not identifying overlapping subproblems</li><li>Confusing DP with greedy</li></ul>
+        </div>
+        <div class="mini-card">
+          <h4>Key Patterns</h4>
+          <ul><li>1D DP: Fibonacci-style</li><li>2D DP: Grid paths</li><li>String DP: LCS family</li><li>Knapsack: Include/exclude</li><li>Interval DP: Burst balloons</li></ul>
+        </div>
+      </div>
+      <div class="mastery-check">
+        <h4>Mastery Checklist</h4>
+        <ul>
+          <li>Can write recursion + memo for any DP in &lt;10 minutes</li>
+          <li>Can identify when a problem is DP (overlapping subproblems)</li>
+          <li>Know LCS, Edit Distance, 0/1 Knapsack cold</li>
+          <li>Can optimize space from O(n²) to O(n) for standard DPs</li>
+          <li>Can distinguish when to use DP vs Greedy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hashing (simplified) -->
+  <div id="topic-hashing" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(61,214,172,0.15)">🗂️</div>
+        <div><div class="card-title">Hashing</div><div class="card-subtitle">Week 2 · ~20 problems · O(1) lookup superpower</div></div>
+        <span class="badge badge-imp" style="margin-left:auto">High Freq</span>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card"><h4>Core Concepts</h4><ul><li>HashMap (dict) internals</li><li>Counter / frequency map</li><li>HashSet for O(1) lookup</li><li>Two Sum pattern</li></ul></div>
+        <div class="mini-card"><h4>Pattern Triggers</h4><ul><li>"Find if element exists" → HashSet</li><li>"Count frequency" → Counter</li><li>"Group by property" → HashMap</li><li>"Find duplicate" → HashSet</li></ul></div>
+        <div class="mini-card"><h4>Common Mistakes</h4><ul><li>Using list for O(n) lookup instead of set</li><li>Forgetting to handle default values</li><li>Confusing dict and set syntax</li></ul></div>
+        <div class="mini-card"><h4>Key Problems</h4><ul><li>Two Sum, Group Anagrams</li><li>Subarray Sum = K</li><li>Longest Consecutive</li><li>Top K Frequent</li></ul></div>
+      </div>
+      <div class="mastery-check"><h4>Mastery Checklist</h4><ul><li>Solve Two Sum in O(n) without hints</li><li>Can use defaultdict, Counter fluently</li><li>Can combine HashMap with other patterns</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Two Pointers -->
+  <div id="topic-twoptr" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(247,92,106,0.15)">👆👆</div>
+        <div><div class="card-title">Two Pointers</div><div class="card-subtitle">Week 2 · ~15 problems · Reduces O(n²) to O(n)</div></div>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card"><h4>Variants</h4><ul><li>Opposite ends (sorted array)</li><li>Fast/slow (cycle detection)</li><li>Left/right partition</li><li>Two arrays merge</li></ul></div>
+        <div class="mini-card"><h4>Triggers</h4><ul><li>"Sorted array, find pair" → Two pointers</li><li>"Cycle in linked list" → Fast/slow</li><li>"Partition array" → Two pointers</li><li>Avoid O(n²) nested loops</li></ul></div>
+      </div>
+      <div class="mastery-check"><h4>Mastery Checklist</h4><ul><li>Solve 3Sum without hints</li><li>Trapping Rain Water with two pointers</li><li>Detect cycle + find entry point</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Sliding Window -->
+  <div id="topic-sliding" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(124,106,247,0.15)">🪟</div>
+        <div><div class="card-title">Sliding Window</div><div class="card-subtitle">Week 3 · ~15 problems · Substring and subarray king</div></div>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card"><h4>Types</h4><ul><li>Fixed size window</li><li>Variable size (shrink on condition)</li><li>With HashMap (character count)</li></ul></div>
+        <div class="mini-card"><h4>Triggers</h4><ul><li>"Subarray / substring of size K"</li><li>"Longest subarray with condition"</li><li>"Minimum window with constraint"</li></ul></div>
+        <div class="mini-card"><h4>Template</h4><ul><li>Expand: move right pointer</li><li>Track: update window state</li><li>Shrink: move left when invalid</li><li>Record: update answer</li></ul></div>
+        <div class="mini-card"><h4>Key Problems</h4><ul><li>Longest substring no repeat</li><li>Minimum window substring</li><li>Fruits into Baskets</li><li>Max consecutive ones III</li></ul></div>
+      </div>
+      <div class="mastery-check"><h4>Mastery Checklist</h4><ul><li>Can identify fixed vs variable window</li><li>Minimum Window Substring without hints</li><li>Can explain shrink condition logic</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Binary Search -->
+  <div id="topic-binsearch" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(61,214,172,0.15)">🔍</div>
+        <div><div class="card-title">Binary Search</div><div class="card-subtitle">Week 4 · ~20 problems · O(log n) superpower</div></div>
+        <span class="badge badge-imp" style="margin-left:auto">Must Master</span>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card"><h4>Variants</h4><ul><li>Standard (sorted array)</li><li>Rotated array</li><li>Binary search on answer</li><li>On 2D matrix</li><li>On result space</li></ul></div>
+        <div class="mini-card"><h4>Triggers</h4><ul><li>"Sorted array, find X" → BS</li><li>"Minimize maximum" → BS on answer</li><li>"Find first/last occurrence" → BS</li><li>O(log n) hint in problem</li></ul></div>
+        <div class="mini-card"><h4>Common Mistakes</h4><ul><li>Infinite loop (wrong mid calculation)</li><li>Off-by-one in bounds</li><li>Not defining predicate clearly for BS-on-answer</li></ul></div>
+        <div class="mini-card"><h4>Key Problems</h4><ul><li>Koko Eating Bananas</li><li>Search in Rotated Array</li><li>Median of Two Sorted Arrays</li><li>Allocate Minimum Pages</li></ul></div>
+      </div>
+      <div class="mastery-check"><h4>Mastery Checklist</h4><ul><li>Write all 3 BS templates from memory</li><li>Solve BS-on-answer problems independently</li><li>Median of Two Sorted Arrays solved</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Linked Lists -->
+  <div id="topic-linkedlist" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(247,162,52,0.15)">🔗</div>
+        <div><div class="card-title">Linked Lists</div><div class="card-subtitle">Week 5 · ~20 problems · Pointer mastery</div></div>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card"><h4>Core Patterns</h4><ul><li>Fast/Slow pointer</li><li>Reversal (iterative + recursive)</li><li>Merge sorted lists</li><li>Dummy head node trick</li></ul></div>
+        <div class="mini-card"><h4>Common Mistakes</h4><ul><li>Losing reference to next node before reassigning</li><li>Not handling head = null</li><li>Off-by-one in k-groups</li><li>Forgetting to set tail.next = None</li></ul></div>
+      </div>
+      <div class="mastery-check"><h4>Mastery Checklist</h4><ul><li>Reverse LL iteratively and recursively</li><li>Detect cycle AND find entry point</li><li>LRU Cache implemented from scratch</li><li>Merge K sorted lists</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Trees -->
+  <div id="topic-trees" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(124,106,247,0.15)">🌳</div>
+        <div><div class="card-title">Binary Trees & BST</div><div class="card-subtitle">Weeks 7–8 · ~35 problems · Interview favorite</div></div>
+        <span class="badge badge-imp" style="margin-left:auto">Very High Freq</span>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card"><h4>Traversal Types</h4><ul><li>Inorder (LNR)</li><li>Preorder (NLR)</li><li>Postorder (LRN)</li><li>Level Order (BFS)</li><li>All iteratively too!</li></ul></div>
+        <div class="mini-card"><h4>Key Patterns</h4><ul><li>Post-order: collect from children</li><li>BST: inorder = sorted</li><li>Path problems: pass max/sum down</li><li>LCA: two-pointer recursion</li></ul></div>
+        <div class="mini-card"><h4>Common Mistakes</h4><ul><li>Not handling null nodes in recursion</li><li>Confusing inorder vs preorder</li><li>Incorrect LCA logic for BST vs BT</li></ul></div>
+        <div class="mini-card"><h4>Must-Solve Problems</h4><ul><li>Diameter of Binary Tree</li><li>Max Path Sum</li><li>LCA of Binary Tree</li><li>Serialize/Deserialize</li><li>Construct from traversals</li></ul></div>
+      </div>
+      <div class="mastery-check"><h4>Mastery Checklist</h4><ul><li>All 4 traversals: recursive + iterative</li><li>Diameter and Max Path Sum solved</li><li>Can construct tree from inorder + preorder</li><li>BST insert, delete, validate</li><li>LCA for both BT and BST</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Graphs -->
+  <div id="topic-graphs" class="topic-detail">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(61,214,172,0.15)">🕸️</div>
+        <div><div class="card-title">Graphs</div><div class="card-subtitle">Weeks 10–11 · ~35 problems · Most feared, most rewarding</div></div>
+        <span class="badge badge-hard">Advanced</span>
+      </div>
+      <div class="topic-grid">
+        <div class="mini-card"><h4>Core Algorithms</h4><ul><li>BFS (unweighted SP)</li><li>DFS (cycle, path)</li><li>Dijkstra (weighted SP)</li><li>Topological Sort</li><li>Union-Find (DSU)</li><li>Kruskal/Prim (MST)</li></ul></div>
+        <div class="mini-card"><h4>Triggers</h4><ul><li>"Connected components" → DFS/BFS</li><li>"Shortest path, no weight" → BFS</li><li>"Shortest path, weighted" → Dijkstra</li><li>"Ordering with dependencies" → Topo Sort</li><li>"Cycle detection" → DFS or Union-Find</li></ul></div>
+        <div class="mini-card"><h4>Common Mistakes</h4><ul><li>Not marking visited → infinite loop</li><li>Using DFS for unweighted shortest path</li><li>Wrong Dijkstra with negative edges</li><li>Forgetting to handle disconnected graphs</li></ul></div>
+        <div class="mini-card"><h4>Key Problems</h4><ul><li>Number of Islands</li><li>Course Schedule I & II</li><li>Network Delay Time</li><li>Word Ladder</li><li>Clone Graph</li></ul></div>
+      </div>
+      <div class="mastery-check"><h4>Mastery Checklist</h4><ul><li>BFS/DFS templates written from memory</li><li>Detect cycle in directed and undirected graph</li><li>Dijkstra with min-heap implemented</li><li>Topological sort: Kahn's + DFS approaches</li><li>Union-Find with path compression</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STRATEGY ====== -->
+<div id="strategy" class="section">
+  <h2>Problem-Solving Strategy</h2>
+  <p class="section-desc">The mental frameworks that separate good candidates from great ones.</p>
+
+  <h3>The 5-Step Problem Solving Framework</h3>
+  <div class="strategy-block">
+    <h4>Step 1 — Understand (5 min)</h4>
+    <ul>
+      <li>Read twice. Write down input/output with 2 examples (including edge cases)</li>
+      <li>Ask: What are the constraints? Array size? Value range? Duplicates allowed?</li>
+      <li>Never start coding until you've solved a small example on paper</li>
+    </ul>
+  </div>
+  <div class="strategy-block green">
+    <h4>Step 2 — Pattern Match (3 min)</h4>
+    <ul>
+      <li>What data structures does this remind you of?</li>
+      <li>Have you seen this before? What was the technique?</li>
+      <li>Run through your checklist: prefix sum? hashmap? two pointers? sliding window? binary search? recursion?</li>
+    </ul>
+  </div>
+  <div class="strategy-block orange">
+    <h4>Step 3 — Brute Force First (always)</h4>
+    <ul>
+      <li>Code the O(n²) or O(2^n) solution first — even if naive</li>
+      <li>Verify it works on examples. This confirms you understood the problem</li>
+      <li>Now ask: what is slow? Can I precompute something? Can I avoid repeated work?</li>
+    </ul>
+  </div>
+  <div class="strategy-block red">
+    <h4>Step 4 — Optimize</h4>
+    <ul>
+      <li>Identify the bottleneck (usually the nested loop)</li>
+      <li>Apply the appropriate pattern (sorting, hashing, sliding window, etc.)</li>
+      <li>Code the optimized version. Compare Big-O with brute force</li>
+    </ul>
+  </div>
+  <div class="strategy-block">
+    <h4>Step 5 — Test + Edge Cases</h4>
+    <ul>
+      <li>Test: empty array, single element, all duplicates, negative numbers</li>
+      <li>Trace through code line by line on one example</li>
+      <li>State the final complexity: time O(?), space O(?)</li>
+    </ul>
+  </div>
+
+  <div class="sep"></div>
+  <h3>The 20-Minute Rule (When You're Stuck)</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div class="card-icon" style="background:rgba(61,214,172,0.15)">⏱️</div><div><div class="card-title">0–20 Minutes</div><div class="card-subtitle">Genuine struggle zone</div></div></div>
+      <p style="font-size:13px;color:var(--muted)">Draw examples. Think aloud. Try brute force. Try a simpler version. Thinking = learning. This discomfort is where growth happens.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon" style="background:rgba(247,162,52,0.15)">💡</div><div><div class="card-title">20–40 Minutes</div><div class="card-subtitle">Hint lookup (approach only)</div></div></div>
+      <p style="font-size:13px;color:var(--muted)">Read only the approach/hint. NOT the code. Close the hint. Try again for 15 minutes. The insight must come from you.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon" style="background:rgba(247,92,106,0.15)">📖</div><div><div class="card-title">40–60 Minutes</div><div class="card-subtitle">Solution study mode</div></div></div>
+      <p style="font-size:13px;color:var(--muted)">Read the solution. Understand every line. Close it. Re-code from scratch. Mark the problem for re-attempt in 3 days.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon" style="background:rgba(124,106,247,0.15)">🔁</div><div><div class="card-title">3 Days Later</div><div class="card-subtitle">Mandatory re-attempt</div></div></div>
+      <p style="font-size:13px;color:var(--muted)">Re-solve without looking. If you can't, mark it again. Do this until you can solve it cold in under 15 minutes.</p>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <h3>Note-Taking System</h3>
+  <div class="strategy-block green">
+    <h4>Pattern Card Format (One card per pattern)</h4>
+    <p>For each pattern, write: <strong>Trigger</strong> (what words/structure signal this pattern?) → <strong>Template</strong> (the skeleton code) → <strong>Gotchas</strong> (what breaks the pattern?) → <strong>3 canonical problems</strong> (your anchors)</p>
+  </div>
+  <div class="strategy-block">
+    <h4>Problem Log (Spreadsheet or Notion)</h4>
+    <p>For each problem: Name · Date solved · Pattern · Difficulty · Time taken · Key insight · Re-attempt dates. After 100 problems, this log becomes your personalized revision guide.</p>
+  </div>
+  <div class="strategy-block orange">
+    <h4>Revision Schedule</h4>
+    <p>Every Sunday: re-solve 5 problems from the past 2 weeks without looking. Every 2 weeks: do a full pattern speed-test (10 easy problems, 10 minutes). Month end: pick your 30 hardest problems and re-attempt them all.</p>
+  </div>
+
+  <div class="sep"></div>
+  <h3>Daily Time Budget (2–3 hours)</h3>
+  <div class="grid-3">
+    <div class="mini-card"><h4>30 min</h4><ul><li>Concept study / watch tutorial</li><li>Read approach for new topic</li><li>Write pattern card</li></ul></div>
+    <div class="mini-card"><h4>90 min</h4><ul><li>Solve 2–3 problems (core time)</li><li>1 easy warm-up</li><li>1–2 medium/hard target</li></ul></div>
+    <div class="mini-card"><h4>30 min</h4><ul><li>Review solutions</li><li>Update problem log</li><li>Re-attempt one old problem</li></ul></div>
+  </div>
+
+  <div class="sep"></div>
+  <h3>Tutorial vs. Struggle — When to Watch Videos</h3>
+  <div class="strategy-block green">
+    <h4>Watch BEFORE: New data structures</h4>
+    <p>For completely new DS (Tries, Segment Trees, Union-Find): watch a 15-minute tutorial first to get the intuition. Then solve 2 easy problems. Then go harder.</p>
+  </div>
+  <div class="strategy-block red">
+    <h4>Struggle BEFORE: Algorithms on known DS</h4>
+    <p>For binary search on a sorted array, sliding window, two pointers — attempt the problem first. The struggle builds pattern recognition. Only watch if stuck beyond 20 minutes.</p>
+  </div>
+</div>
+
+<!-- ====== PLACEMENT ====== -->
+<div id="placement" class="section">
+  <h2>Placement Interview Guide</h2>
+  <p class="section-desc">What actually matters for campus placements and off-campus interviews in India.</p>
+
+  <h3>Topic Frequency by Company Tier</h3>
+  <div class="card">
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="text-align:left;padding:8px 0;color:var(--muted);font-weight:500">Topic</th>
+          <th style="text-align:center;padding:8px;color:var(--muted);font-weight:500">Service (TCS/Infosys)</th>
+          <th style="text-align:center;padding:8px;color:var(--muted);font-weight:500">Product (Flipkart/Swiggy)</th>
+          <th style="text-align:center;padding:8px;color:var(--muted);font-weight:500">FAANG/Dream</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0">Arrays + Hashing</td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0">Strings</td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td><td style="text-align:center"><span class="badge badge-easy">Med</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0">Binary Search</td><td style="text-align:center"><span class="badge badge-easy">Low</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0">Linked Lists</td><td style="text-align:center"><span class="badge badge-med">High</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0">Trees & BST</td><td style="text-align:center"><span class="badge badge-easy">Low</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0">Dynamic Programming</td><td style="text-align:center"><span class="badge badge-easy">Rare</span></td><td style="text-align:center"><span class="badge badge-med">High</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0">Graphs</td><td style="text-align:center"><span class="badge badge-easy">Rare</span></td><td style="text-align:center"><span class="badge badge-med">Med</span></td><td style="text-align:center"><span class="badge badge-imp">🔥 Core</span></td></tr>
+        <tr><td style="padding:8px 0">Backtracking</td><td style="text-align:center"><span class="badge badge-easy">Rare</span></td><td style="text-align:center"><span class="badge badge-easy">Low</span></td><td style="text-align:center"><span class="badge badge-med">Med</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sep"></div>
+  <h3>Top 30 Problems Every Candidate Must Know</h3>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h4>Arrays & Strings</h4>
+      <ul>
+        <li>Two Sum, 3Sum</li>
+        <li>Trapping Rain Water</li>
+        <li>Merge Intervals</li>
+        <li>Maximum Subarray (Kadane's)</li>
+        <li>Longest Consecutive Sequence</li>
+        <li>Minimum Window Substring</li>
+        <li>Product Except Self</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Linked Lists & Stacks</h4>
+      <ul>
+        <li>Reverse Linked List</li>
+        <li>Linked List Cycle II</li>
+        <li>LRU Cache</li>
+        <li>Reverse in K-Groups</li>
+        <li>Largest Rectangle in Histogram</li>
+        <li>Valid Parentheses</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Trees & Binary Search</h4>
+      <ul>
+        <li>Max Path Sum in Tree</li>
+        <li>LCA of Binary Tree</li>
+        <li>Serialize/Deserialize Tree</li>
+        <li>Kth Smallest in BST</li>
+        <li>Binary Search on Answer (Koko)</li>
+        <li>Median of Two Sorted Arrays</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>DP & Graphs</h4>
+      <ul>
+        <li>Longest Common Subsequence</li>
+        <li>Edit Distance</li>
+        <li>0/1 Knapsack</li>
+        <li>Coin Change</li>
+        <li>Number of Islands</li>
+        <li>Course Schedule</li>
+        <li>Word Ladder</li>
+        <li>Clone Graph</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <h3>Interview-Day Mindset Checklist</h3>
+  <div class="strategy-block green">
+    <h4>Before You Code — Always Clarify</h4>
+    <ul>
+      <li>Repeat the problem in your own words and confirm with interviewer</li>
+      <li>Ask about constraints: input size, negative numbers, duplicates, edge cases</li>
+      <li>State your brute force first. Always. Even if you know the optimal.</li>
+    </ul>
+  </div>
+  <div class="strategy-block">
+    <h4>While Coding</h4>
+    <ul>
+      <li>Talk through your logic — silence is a red flag for interviewers</li>
+      <li>Write clean, readable code with good variable names</li>
+      <li>Test with a small example as you code, not just at the end</li>
+    </ul>
+  </div>
+  <div class="strategy-block orange">
+    <h4>After Coding</h4>
+    <ul>
+      <li>State the time and space complexity without being asked</li>
+      <li>Dry run on edge cases: empty input, single element, all same values</li>
+      <li>Ask if there's a way to optimize further (shows initiative)</li>
+    </ul>
+  </div>
+
+  <div class="sep"></div>
+  <div class="card" style="border-color:rgba(124,106,247,0.3);background:rgba(124,106,247,0.05)">
+    <div class="card-header"><div class="card-icon" style="background:rgba(124,106,247,0.2)">🎯</div><div><div class="card-title">Final Advice</div></div></div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.8">
+      Quality > Quantity. Solving 200 problems deeply beats memorizing 500 solutions. After every problem, ask: <em>"What's the pattern? Where else does this apply?"</em> — that one habit, practiced consistently across 16 weeks, is what makes you interview-ready. Start today. The first step is always the hardest.
+    </p>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleWeek(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.week-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function showTopic(id) {
+  document.querySelectorAll('.topic-detail').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('topic-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
